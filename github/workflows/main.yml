@@ -1,0 +1,22 @@
+name: Build Vanguard APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      - name: Create Package
+        run: |
+          # এখানে আপনার কোডগুলোকে একটি ফাইলে প্যাক করা হচ্ছে
+          mkdir build
+          cp identity.py build/
+          echo "Vanguard System Ready" > build/status.txt
+      - name: Upload Build
+        uses: actions/upload-artifact@v3
+        with:
+          name: Vanguard-Package
+          path: build/
